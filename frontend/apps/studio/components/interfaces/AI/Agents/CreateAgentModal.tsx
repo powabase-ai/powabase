@@ -5,7 +5,9 @@ import { FieldLabel } from "@/components/interfaces/AI/Shared/InfoTooltip";
 import { ModelSelectionInfoBody } from "@/components/interfaces/AI/Shared/ModelSelectionInfo";
 import { ModelSelector } from "@/components/interfaces/AI/Agents/ModelSelector";
 
-const DEFAULT_MODEL = "gpt-5-nano";
+// The platform's default model elsewhere. OpenAI shut gpt-5-nano (the old
+// default) and gpt-4 (the old empty-field fallback) down in 2026.
+const DEFAULT_MODEL = "gpt-5.4-mini";
 
 export interface CreateAgentModalProps {
   open: boolean;
@@ -44,7 +46,7 @@ export function CreateAgentModal({ open, onOpenChange, onSuccess }: CreateAgentM
     try {
       await agentsApi.create(token, ref, {
         name: createName.trim(),
-        model: createModel.trim() || "gpt-4",
+        model: createModel.trim() || DEFAULT_MODEL,
         system_prompt: createSystemPrompt.trim() || null,
         settings: {
           max_context_tokens: parseInt(createMaxContextTokens) || 32000,

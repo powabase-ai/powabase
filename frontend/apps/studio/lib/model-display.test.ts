@@ -55,6 +55,8 @@ describe('displayModelName — stripped-key lookup (PR 416 C5)', () => {
     ['gpt-6.1-sol', 'GPT-6.1 Sol'],
     ['gpt-6-luna', 'GPT-6 Luna'],
     ['gpt-5.6', 'GPT-5.6'],
+    ['gpt-5.4', 'GPT-5.4'],
+    ['gpt-5.4-mini', 'GPT-5.4 Mini'],
     ['claude-fable-5-1', 'Claude Fable 5.1'],
     ['claude-opus-5-5', 'Claude Opus 5.5'],
     ['claude-sonnet-5-5', 'Claude Sonnet 5.5'],

@@ -29,6 +29,8 @@ const MODEL_DISPLAY: Record<string, string> = {
   'gpt-5.6': 'GPT-5.6',
   'gpt-5': 'GPT-5',
   'gpt-5-mini': 'GPT-5 Mini',
+  'gpt-5.4': 'GPT-5.4',
+  'gpt-5.4-mini': 'GPT-5.4 Mini',
   // Gemini — IDs mirror the project-service's `_LLM_MODEL_CHOICES` registry
   // with the `gemini/` prefix stripped by LiteLLM.
   'gemini-2.5-pro': 'Gemini 2.5 Pro',

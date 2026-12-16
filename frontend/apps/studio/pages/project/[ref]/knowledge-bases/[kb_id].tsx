@@ -8,6 +8,7 @@ import { knowledgeBasesApi, kbInspectorApi, sourcesApi, hasAiAuth, ChunksListRes
 import { cn } from "@/lib/utils";
 import { useProjectSupabaseClient, KnowledgeBase, Source, IndexedSource } from "@/hooks/ai/useProjectSupabaseClient";
 import { useKBDefaults } from "@/hooks/useKBDefaults";
+import { DEFAULT_KB_LLM_MODEL } from "@/lib/kb-default-model";
 import { KBConfigFields, isValidInt } from "@/components/interfaces/AI/KnowledgeBases/KBConfigFields";
 import {
   buildGraphExpansionConfig,
@@ -215,12 +216,12 @@ const KnowledgeBaseDetailPage: NextPageWithLayout = () => {
   const [updateChunkSize, setUpdateChunkSize] = useState("2000");
   const [updateOverlap, setUpdateOverlap] = useState("50");
   const [updatePageIndexModel, setUpdatePageIndexModel] = useState(
-    String(defaults.strategies.page_index.default_indexing_config.model ?? "gpt-5-mini")
+    String(defaults.strategies.page_index.default_indexing_config.model ?? DEFAULT_KB_LLM_MODEL)
   );
   const [updateRetrievalMethod, setUpdateRetrievalMethod] = useState("hybrid");
   const [updateTopK, setUpdateTopK] = useState("5");
   const [updateRetrievalModel, setUpdateRetrievalModel] = useState(
-    String(defaults.strategies.page_index.default_retrieval_config.retrieval_model ?? "gpt-5-mini")
+    String(defaults.strategies.page_index.default_retrieval_config.retrieval_model ?? DEFAULT_KB_LLM_MODEL)
   );
   const [isUpdating, setIsUpdating] = useState(false);
   const [updateRerankerEnabled, setUpdateRerankerEnabled] = useState(false);
@@ -243,13 +244,13 @@ const KnowledgeBaseDetailPage: NextPageWithLayout = () => {
   const [updateQueryEnrichmentEnabled, setUpdateQueryEnrichmentEnabled] = useState(false);
   const [updateTsLanguage, setUpdateTsLanguage] = useState("english");
   const [updateFullDocSummaryModel, setUpdateFullDocSummaryModel] = useState(
-    String(defaults.strategies.full_document.default_indexing_config.summary_model ?? "gpt-5-mini")
+    String(defaults.strategies.full_document.default_indexing_config.summary_model ?? DEFAULT_KB_LLM_MODEL)
   );
   const [updateGraphIndexModel, setUpdateGraphIndexModel] = useState(
-    String(defaults.strategies.graph_index.default_indexing_config.model ?? "gpt-5-mini")
+    String(defaults.strategies.graph_index.default_indexing_config.model ?? DEFAULT_KB_LLM_MODEL)
   );
   const [updateGraphIndexEnrichmentModel, setUpdateGraphIndexEnrichmentModel] = useState(
-    String(defaults.strategies.graph_index.default_indexing_config.enrichment_model ?? "gpt-5-mini")
+    String(defaults.strategies.graph_index.default_indexing_config.enrichment_model ?? DEFAULT_KB_LLM_MODEL)
   );
   const [updateGraphIndexReasoningEffort, setUpdateGraphIndexReasoningEffort] = useState<string>("");
   const [updateGraphIndexEnrichmentReasoningEffort, setUpdateGraphIndexEnrichmentReasoningEffort] = useState<string>("");
@@ -264,7 +265,7 @@ const KnowledgeBaseDetailPage: NextPageWithLayout = () => {
   const originalEmbeddingModel = useRef<string>("");
   // Doc2JSON strategy state
   const [updateDoc2jsonExtractionModel, setUpdateDoc2jsonExtractionModel] = useState(
-    String(defaults.strategies.doc2json?.default_indexing_config?.extraction_model ?? "gpt-5-mini")
+    String(defaults.strategies.doc2json?.default_indexing_config?.extraction_model ?? DEFAULT_KB_LLM_MODEL)
   );
   const [updateDoc2jsonWindowSize, setUpdateDoc2jsonWindowSize] = useState(
     String(defaults.strategies.doc2json?.default_indexing_config?.window_size ?? 4000)
@@ -361,10 +362,10 @@ const KnowledgeBaseDetailPage: NextPageWithLayout = () => {
       setUpdateIndexingStrategy(strategy);
       setUpdateChunkSize(String(typeof idxConfig?.chunk_size === "number" ? idxConfig.chunk_size : 2000));
       setUpdateOverlap(String(typeof idxConfig?.overlap === "number" ? idxConfig.overlap : 50));
-      setUpdatePageIndexModel(typeof idxConfig?.model === "string" ? idxConfig.model : String(defaults.strategies.page_index.default_indexing_config.model ?? "gpt-5-mini"));
-      setUpdateFullDocSummaryModel(typeof idxConfig?.summary_model === "string" ? idxConfig.summary_model : String(defaults.strategies.full_document.default_indexing_config.summary_model ?? "gpt-5-mini"));
-      setUpdateGraphIndexModel(typeof idxConfig?.model === "string" && strategy === "graph_index" ? idxConfig.model : String(defaults.strategies.graph_index.default_indexing_config.model ?? "gpt-5-mini"));
-      setUpdateGraphIndexEnrichmentModel(typeof idxConfig?.enrichment_model === "string" && strategy === "graph_index" ? idxConfig.enrichment_model : String(defaults.strategies.graph_index.default_indexing_config.enrichment_model ?? "gpt-5-mini"));
+      setUpdatePageIndexModel(typeof idxConfig?.model === "string" ? idxConfig.model : String(defaults.strategies.page_index.default_indexing_config.model ?? DEFAULT_KB_LLM_MODEL));
+      setUpdateFullDocSummaryModel(typeof idxConfig?.summary_model === "string" ? idxConfig.summary_model : String(defaults.strategies.full_document.default_indexing_config.summary_model ?? DEFAULT_KB_LLM_MODEL));
+      setUpdateGraphIndexModel(typeof idxConfig?.model === "string" && strategy === "graph_index" ? idxConfig.model : String(defaults.strategies.graph_index.default_indexing_config.model ?? DEFAULT_KB_LLM_MODEL));
+      setUpdateGraphIndexEnrichmentModel(typeof idxConfig?.enrichment_model === "string" && strategy === "graph_index" ? idxConfig.enrichment_model : String(defaults.strategies.graph_index.default_indexing_config.enrichment_model ?? DEFAULT_KB_LLM_MODEL));
       setUpdateGraphIndexReasoningEffort(
         typeof idxConfig?.reasoning_effort === "string" && strategy === "graph_index"
           ? idxConfig.reasoning_effort
@@ -400,7 +401,7 @@ const KnowledgeBaseDetailPage: NextPageWithLayout = () => {
       originalEmbeddingModel.current = embModel;
       setUpdateRetrievalMethod(retConfig?.method ?? (strategy === "page_index" ? "tree_search" : "hybrid"));
       setUpdateTopK(String(typeof retConfig?.top_k === "number" ? retConfig.top_k : 5));
-      setUpdateRetrievalModel(typeof retConfig?.retrieval_model === "string" ? retConfig.retrieval_model : String(defaults.strategies.page_index.default_retrieval_config.retrieval_model ?? "gpt-5-mini"));
+      setUpdateRetrievalModel(typeof retConfig?.retrieval_model === "string" ? retConfig.retrieval_model : String(defaults.strategies.page_index.default_retrieval_config.retrieval_model ?? DEFAULT_KB_LLM_MODEL));
       setUpdateRetrievalReasoningEffort(typeof retConfig?.retrieval_reasoning_effort === "string" ? retConfig.retrieval_reasoning_effort : "");
       setUpdateRerankerEnabled(!!retConfig?.reranker?.model);
       setUpdateRerankerModel(retConfig?.reranker?.model ?? defaults.reranker.default_model);
@@ -416,7 +417,7 @@ const KnowledgeBaseDetailPage: NextPageWithLayout = () => {
       // Doc2JSON config
       if (strategy === "doc2json") {
         const d2jConfig = idxConfig as { extraction_model?: string; window_size?: number; window_overlap?: number; use_images?: boolean; pages_per_window?: number; json_schema?: Record<string, unknown> };
-        setUpdateDoc2jsonExtractionModel(d2jConfig.extraction_model ?? String(defaults.strategies.doc2json?.default_indexing_config?.extraction_model ?? "gpt-5-mini"));
+        setUpdateDoc2jsonExtractionModel(d2jConfig.extraction_model ?? String(defaults.strategies.doc2json?.default_indexing_config?.extraction_model ?? DEFAULT_KB_LLM_MODEL));
         setUpdateDoc2jsonWindowSize(String(d2jConfig.window_size ?? defaults.strategies.doc2json?.default_indexing_config?.window_size ?? 4000));
         setUpdateDoc2jsonWindowOverlap(String(d2jConfig.window_overlap ?? defaults.strategies.doc2json?.default_indexing_config?.window_overlap ?? 200));
         setUpdateDoc2jsonUseImages(d2jConfig.use_images ?? Boolean(defaults.strategies.doc2json?.default_indexing_config?.use_images ?? false));

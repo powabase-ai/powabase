@@ -1230,22 +1230,22 @@ export const blockRegistry: Record<string, BlockTypeConfig> = {
           },
           {
             title: "page_index (tree-based)",
-            body: '{\n  "strategy": "page_index",\n  "model": "gpt-5-mini",\n  "if_add_node_summary": "yes"\n}',
+            body: '{\n  "strategy": "page_index",\n  "model": "gpt-5.4-mini",\n  "if_add_node_summary": "yes"\n}',
             format: "code",
           },
           {
             title: "full_document",
-            body: '{\n  "strategy": "full_document",\n  "summary_model": "gpt-5-mini",\n  "embedding_model": "text-embedding-3-small"\n}',
+            body: '{\n  "strategy": "full_document",\n  "summary_model": "gpt-5.4-mini",\n  "embedding_model": "text-embedding-3-small"\n}',
             format: "code",
           },
           {
             title: "graph_index (graph-based)",
-            body: '{\n  "strategy": "graph_index",\n  "model": "gpt-5-mini",\n  "enrichment_model": "gpt-5-mini",\n  "embedding_model": "text-embedding-3-small",\n  "if_add_node_summary": "yes"\n}',
+            body: '{\n  "strategy": "graph_index",\n  "model": "gpt-5.4-mini",\n  "enrichment_model": "gpt-5.4-mini",\n  "embedding_model": "text-embedding-3-small",\n  "if_add_node_summary": "yes"\n}',
             format: "code",
           },
           {
             title: "doc2json (structured extraction)",
-            body: '{\n  "strategy": "doc2json",\n  "extraction_model": "gpt-5-mini",\n  "embedding_model": "text-embedding-3-small",\n  "window_size": 4000,\n  "window_overlap": 200,\n  "use_images": false,\n  "pages_per_window": 3,\n  "json_schema": {}\n}',
+            body: '{\n  "strategy": "doc2json",\n  "extraction_model": "gpt-5.4-mini",\n  "embedding_model": "text-embedding-3-small",\n  "window_size": 4000,\n  "window_overlap": 200,\n  "use_images": false,\n  "pages_per_window": 3,\n  "json_schema": {}\n}',
             format: "code",
           },
         ],
@@ -1290,7 +1290,7 @@ export const blockRegistry: Record<string, BlockTypeConfig> = {
           },
           {
             title: "tree_search (page_index strategy only)",
-            body: '{\n  "method": "tree_search",\n  "top_k": 5,\n  "retrieval_model": "gpt-5-mini",\n  "context_mode": "text"\n}',
+            body: '{\n  "method": "tree_search",\n  "top_k": 5,\n  "retrieval_model": "gpt-5.4-mini",\n  "context_mode": "text"\n}',
             format: "code",
           },
         ],
