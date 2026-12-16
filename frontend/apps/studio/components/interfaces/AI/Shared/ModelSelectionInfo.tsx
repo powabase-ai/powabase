@@ -38,7 +38,7 @@ const TIERS: ModelTier[] = [
     label: "Fast",
     pitch: "Optimized for latency and cost. Good for high-throughput pipelines, simple classification or extraction, and tools-light agent loops. Trade some reasoning depth for sub-second responses.",
     examples: [
-      "OpenAI: gpt-5-mini, gpt-4o-mini",
+      "OpenAI: gpt-5.4-mini, gpt-4o-mini",
       "Anthropic: Claude Haiku 4.x",
       "Google: Gemini 2.0 Flash",
       "Open source: Llama 3.1 8B, Mistral Nemo, Qwen 2.5 7B, Phi-4",

@@ -7,7 +7,7 @@ import { kbDefaultsApi, KBDefaults } from "@/lib/ai-api";
  * Mirrors the Python backend's config values so the UI works
  * even if the config endpoint is slow.
  */
-const FALLBACK_DEFAULTS: KBDefaults = {
+export const FALLBACK_DEFAULTS: KBDefaults = {
   strategies: {
     chunk_embed: {
       label: "Chunk + Embed",
@@ -42,13 +42,13 @@ const FALLBACK_DEFAULTS: KBDefaults = {
       supports_reranker: false,
       default_indexing_config: {
         strategy: "page_index",
-        model: "gpt-5-mini",
+        model: "gpt-5.4-mini",
         if_add_node_summary: "yes",
       },
       default_retrieval_config: {
         method: "tree_search",
         top_k: 5,
-        retrieval_model: "gpt-5-mini",
+        retrieval_model: "gpt-5.4-mini",
         context_mode: "text",
       },
     },
@@ -64,7 +64,7 @@ const FALLBACK_DEFAULTS: KBDefaults = {
       supports_reranker: true,
       default_indexing_config: {
         strategy: "full_document",
-        summary_model: "gpt-5-mini",
+        summary_model: "gpt-5.4-mini",
         embedding_model: "text-embedding-3-small",
       },
       default_retrieval_config: {
@@ -86,8 +86,8 @@ const FALLBACK_DEFAULTS: KBDefaults = {
       supports_reranker: true,
       default_indexing_config: {
         strategy: "graph_index",
-        model: "gpt-5-mini",
-        enrichment_model: "gpt-5-mini",
+        model: "gpt-5.4-mini",
+        enrichment_model: "gpt-5.4-mini",
         embedding_model: "text-embedding-3-small",
         if_add_node_summary: "yes",
       },
@@ -110,7 +110,7 @@ const FALLBACK_DEFAULTS: KBDefaults = {
       supports_reranker: true,
       default_indexing_config: {
         strategy: "doc2json",
-        extraction_model: "gpt-5-mini",
+        extraction_model: "gpt-5.4-mini",
         embedding_model: "text-embedding-3-small",
         window_size: 4000,
         window_overlap: 200,
@@ -138,8 +138,8 @@ const FALLBACK_DEFAULTS: KBDefaults = {
       { value: "zerank-2", label: "ZeroEntropy zerank-2", provider: "ZeroEntropy" },
     ],
   },
-  query_enrichment: { model: "gpt-5-mini" },
-  enrichment: { model: "gpt-5-mini", max_tokens: 2000 },
+  query_enrichment: { model: "gpt-5.4-mini" },
+  enrichment: { model: "gpt-5.4-mini", max_tokens: 2000 },
   hybrid_vector_weight: 0.5,
   extraction: {
     default_method: "auto",

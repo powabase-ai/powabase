@@ -40,12 +40,12 @@ export function CreateKBModal({ open, onOpenChange, onSuccess }: CreateKBModalPr
     String(defaults.strategies.chunk_embed.default_indexing_config.overlap ?? 50)
   );
   const [createPageIndexModel, setCreatePageIndexModel] = useState(
-    String(defaults.strategies.page_index.default_indexing_config.model ?? "gpt-5-mini")
+    String(defaults.strategies.page_index.default_indexing_config.model ?? "gpt-5.4-mini")
   );
   const [createRetrievalMethod, setCreateRetrievalMethod] = useState("hybrid");
   const [createTopK, setCreateTopK] = useState("5");
   const [createRetrievalModel, setCreateRetrievalModel] = useState(
-    String(defaults.strategies.page_index.default_retrieval_config.retrieval_model ?? "gpt-5-mini")
+    String(defaults.strategies.page_index.default_retrieval_config.retrieval_model ?? "gpt-5.4-mini")
   );
   const [isCreating, setIsCreating] = useState(false);
   const [createRerankerEnabled, setCreateRerankerEnabled] = useState(false);
@@ -69,13 +69,13 @@ export function CreateKBModal({ open, onOpenChange, onSuccess }: CreateKBModalPr
   const [createQueryEnrichmentEnabled, setCreateQueryEnrichmentEnabled] = useState(false);
   const [createTsLanguage, setCreateTsLanguage] = useState("english");
   const [createFullDocSummaryModel, setCreateFullDocSummaryModel] = useState(
-    String(defaults.strategies.full_document.default_indexing_config.summary_model ?? "gpt-5-mini")
+    String(defaults.strategies.full_document.default_indexing_config.summary_model ?? "gpt-5.4-mini")
   );
   const [createGraphIndexModel, setCreateGraphIndexModel] = useState(
-    String(defaults.strategies.graph_index.default_indexing_config.model ?? "gpt-5-mini")
+    String(defaults.strategies.graph_index.default_indexing_config.model ?? "gpt-5.4-mini")
   );
   const [createGraphIndexEnrichmentModel, setCreateGraphIndexEnrichmentModel] = useState(
-    String(defaults.strategies.graph_index.default_indexing_config.enrichment_model ?? "gpt-5-mini")
+    String(defaults.strategies.graph_index.default_indexing_config.enrichment_model ?? "gpt-5.4-mini")
   );
   const [createGraphIndexReasoningEffort, setCreateGraphIndexReasoningEffort] = useState<string>("");
   const [createGraphIndexEnrichmentReasoningEffort, setCreateGraphIndexEnrichmentReasoningEffort] =
@@ -96,7 +96,7 @@ export function CreateKBModal({ open, onOpenChange, onSuccess }: CreateKBModalPr
   );
   // Doc2JSON strategy state
   const [createDoc2jsonExtractionModel, setCreateDoc2jsonExtractionModel] = useState(
-    String(defaults.strategies.doc2json?.default_indexing_config?.extraction_model ?? "gpt-5-mini")
+    String(defaults.strategies.doc2json?.default_indexing_config?.extraction_model ?? "gpt-5.4-mini")
   );
   const [createDoc2jsonWindowSize, setCreateDoc2jsonWindowSize] = useState(
     String(defaults.strategies.doc2json?.default_indexing_config?.window_size ?? 4000)
@@ -123,13 +123,13 @@ export function CreateKBModal({ open, onOpenChange, onSuccess }: CreateKBModalPr
       String(defaults.strategies.chunk_embed.default_indexing_config.overlap ?? 50)
     );
     setCreatePageIndexModel(
-      String(defaults.strategies.page_index.default_indexing_config.model ?? "gpt-5-mini")
+      String(defaults.strategies.page_index.default_indexing_config.model ?? "gpt-5.4-mini")
     );
     setCreateRetrievalMethod("hybrid");
     setCreateTopK("5");
     setCreateRetrievalModel(
       String(
-        defaults.strategies.page_index.default_retrieval_config.retrieval_model ?? "gpt-5-mini"
+        defaults.strategies.page_index.default_retrieval_config.retrieval_model ?? "gpt-5.4-mini"
       )
     );
     setCreateRerankerEnabled(false);
@@ -144,15 +144,15 @@ export function CreateKBModal({ open, onOpenChange, onSuccess }: CreateKBModalPr
     setCreateQueryEnrichmentEnabled(false);
     setCreateFullDocSummaryModel(
       String(
-        defaults.strategies.full_document.default_indexing_config.summary_model ?? "gpt-5-mini"
+        defaults.strategies.full_document.default_indexing_config.summary_model ?? "gpt-5.4-mini"
       )
     );
     setCreateGraphIndexModel(
-      String(defaults.strategies.graph_index.default_indexing_config.model ?? "gpt-5-mini")
+      String(defaults.strategies.graph_index.default_indexing_config.model ?? "gpt-5.4-mini")
     );
     setCreateGraphIndexEnrichmentModel(
       String(
-        defaults.strategies.graph_index.default_indexing_config.enrichment_model ?? "gpt-5-mini"
+        defaults.strategies.graph_index.default_indexing_config.enrichment_model ?? "gpt-5.4-mini"
       )
     );
     setCreateGraphIndexReasoningEffort("");
@@ -170,7 +170,7 @@ export function CreateKBModal({ open, onOpenChange, onSuccess }: CreateKBModalPr
     );
     setCreateDoc2jsonExtractionModel(
       String(
-        defaults.strategies.doc2json?.default_indexing_config?.extraction_model ?? "gpt-5-mini"
+        defaults.strategies.doc2json?.default_indexing_config?.extraction_model ?? "gpt-5.4-mini"
       )
     );
     setCreateDoc2jsonWindowSize(
