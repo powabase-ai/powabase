@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { getAccessToken, useParams } from "common";
 import { kbDefaultsApi, KBDefaults } from "@/lib/ai-api";
+import { DEFAULT_KB_LLM_MODEL } from "@/lib/kb-default-model";
+
+export { DEFAULT_KB_LLM_MODEL };
 
 /**
  * Fallback defaults used while the API hasn't responded yet.
@@ -42,13 +45,13 @@ export const FALLBACK_DEFAULTS: KBDefaults = {
       supports_reranker: false,
       default_indexing_config: {
         strategy: "page_index",
-        model: "gpt-5.4-mini",
+        model: DEFAULT_KB_LLM_MODEL,
         if_add_node_summary: "yes",
       },
       default_retrieval_config: {
         method: "tree_search",
         top_k: 5,
-        retrieval_model: "gpt-5.4-mini",
+        retrieval_model: DEFAULT_KB_LLM_MODEL,
         context_mode: "text",
       },
     },
@@ -64,7 +67,7 @@ export const FALLBACK_DEFAULTS: KBDefaults = {
       supports_reranker: true,
       default_indexing_config: {
         strategy: "full_document",
-        summary_model: "gpt-5.4-mini",
+        summary_model: DEFAULT_KB_LLM_MODEL,
         embedding_model: "text-embedding-3-small",
       },
       default_retrieval_config: {
@@ -86,8 +89,8 @@ export const FALLBACK_DEFAULTS: KBDefaults = {
       supports_reranker: true,
       default_indexing_config: {
         strategy: "graph_index",
-        model: "gpt-5.4-mini",
-        enrichment_model: "gpt-5.4-mini",
+        model: DEFAULT_KB_LLM_MODEL,
+        enrichment_model: DEFAULT_KB_LLM_MODEL,
         embedding_model: "text-embedding-3-small",
         if_add_node_summary: "yes",
       },
@@ -110,7 +113,7 @@ export const FALLBACK_DEFAULTS: KBDefaults = {
       supports_reranker: true,
       default_indexing_config: {
         strategy: "doc2json",
-        extraction_model: "gpt-5.4-mini",
+        extraction_model: DEFAULT_KB_LLM_MODEL,
         embedding_model: "text-embedding-3-small",
         window_size: 4000,
         window_overlap: 200,
@@ -138,8 +141,8 @@ export const FALLBACK_DEFAULTS: KBDefaults = {
       { value: "zerank-2", label: "ZeroEntropy zerank-2", provider: "ZeroEntropy" },
     ],
   },
-  query_enrichment: { model: "gpt-5.4-mini" },
-  enrichment: { model: "gpt-5.4-mini", max_tokens: 2000 },
+  query_enrichment: { model: DEFAULT_KB_LLM_MODEL },
+  enrichment: { model: DEFAULT_KB_LLM_MODEL, max_tokens: 2000 },
   hybrid_vector_weight: 0.5,
   extraction: {
     default_method: "auto",
