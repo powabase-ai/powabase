@@ -48,7 +48,7 @@ const TIERS: ModelTier[] = [
     label: "Reasoning",
     pitch: "Models that allocate explicit chain-of-thought tokens before answering. Best for math, coding, multi-step planning, and tasks where the answer needs to be justified. Slower per call and burn more output tokens (the reasoning is billed as output).",
     examples: [
-      "OpenAI: o1, o3, o4-mini, gpt-5 reasoning variants",
+      "OpenAI: gpt-5.4 and gpt-6 models with reasoning effort set",
       "Anthropic: Claude 3.7 / 4.x with extended thinking enabled",
       "Google: Gemini 2.5 (thinking on)",
       "Open source: DeepSeek R1, QwQ-32B, Llama 3.3 70B Reasoning",
