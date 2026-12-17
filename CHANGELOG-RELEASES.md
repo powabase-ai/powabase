@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.1](https://github.com/powabase-ai/powabase/compare/v0.9.0...v0.9.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* pass FIRECRAWL_API_BASE to project-api and project-worker ([#52](https://github.com/powabase-ai/powabase/issues/52)) ([05885f9](https://github.com/powabase-ai/powabase/commit/05885f926df638f5f90ccdff6321c935bef6e056))
+* the Studio's fallback defaults and new agents use gpt-5.4-mini, not models OpenAI shut down ([#54](https://github.com/powabase-ai/powabase/issues/54)) ([53acd65](https://github.com/powabase-ai/powabase/commit/53acd65eb0b87e5bbaa98f6366a43d6a8455084b))
+
 ## [0.9.0](https://github.com/powabase-ai/powabase/compare/v0.8.0...v0.9.0) (2026-11-27)
 
 
